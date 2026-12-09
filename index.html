@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Harbour</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#0c0c0d">
+<script>
+(function(){var q=location.search;if(matchMedia('(display-mode: standalone)').matches||/[?&](app=1|launch=app)/.test(q)){location.replace('https://claude.ai/artifact/JakT48NfpRnSAyuwiqFNd5')}})();
+</script>
+<style>
+body{margin:0;min-height:100vh;background:#0c0c0d;color:#f3f1ec;font:16px/1.5 system-ui,sans-serif;display:grid;place-items:center;text-align:center}
+main{padding:32px 24px;max-width:360px}img{width:120px;height:120px;border-radius:26px}
+h1{font:700 30px Georgia,serif;margin:18px 0 6px}p{color:#a19f9a;margin:0 0 22px}
+.b{display:block;width:100%;padding:14px;border-radius:26px;border:0;font:600 16px system-ui;margin:0 0 12px;text-decoration:none;box-sizing:border-box}
+#inst{background:#f3f1ec;color:#111}.o{background:#1c1c1f;color:#f3f1ec;border:1px solid #2a2a2c}
+small{color:#a19f9a}
+</style>
+</head>
+<body>
+<main>
+<img src="icon-512.png" alt="">
+<h1>The Harbour</h1>
+<p>Your Cameloid partner companies, one card each.</p>
+<button class="b" id="inst" hidden>Install</button>
+<a class="b o" href="https://claude.ai/artifact/JakT48NfpRnSAyuwiqFNd5">Open The Harbour</a>
+<small id="hint">If no Install button appears, tap ⋮ in Chrome, then Add to home screen.</small>
+</main>
+<script>
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+var dp;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;document.getElementById('inst').hidden=false});
+document.getElementById('inst').onclick=function(){if(dp){dp.prompt();dp=null;this.hidden=true}};
+window.addEventListener('appinstalled',function(){document.getElementById('hint').textContent='Installed. Open it from your home screen.'});
+</script>
+</body>
+</html>
